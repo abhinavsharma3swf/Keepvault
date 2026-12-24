@@ -35,12 +35,12 @@ public class CategoryService {
 
     public Category update(UUID id, String submitName) {
         return categoryRepository.update(id, submitName.strip())
-                .orElseThrow(()-> new NoSuchElementException("Category not found"));
+                .orElseThrow(()-> new NoSuchElementException("Category not found to make an update"));
     }
 
     public void delete(UUID id) {
         if(!categoryRepository.delete(id)){
-            throw new NoSuchElementException("Category not found");
+            throw new NoSuchElementException("Category not found to delete");
         }
     }
 }
