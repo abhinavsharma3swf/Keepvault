@@ -1,4 +1,4 @@
-package category;
+package com.keepvault.backend.category;
 
 import org.springframework.stereotype.Service;
 

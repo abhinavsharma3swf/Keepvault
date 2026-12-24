@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:8081/api/categories
+
+### Create category
+POST http://localhost:8081/api/categories
+Content-Type: application/json
+
+{
+  "name": "Electronics"
+}
+
+
+### Get all categories
+GET {{baseUrl}}
+
+### Get category by ID
+GET {{baseUrl}}/{{categoryId}}
+
+### Update category
+PUT {{baseUrl}}/{{categoryId}}
+Content-Type: application/json
+
+{
+  "name": "Cycling"
+}
+
+### Delete category
+DELETE {{baseUrl}}/{{categoryId}}
+
+### Get deleted category
+GET {{baseUrl}}/{{categoryId}}
+
+### Test invalid input
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": ""
+}

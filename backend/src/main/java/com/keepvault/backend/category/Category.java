@@ -1,10 +1,10 @@
-package category;
+package com.keepvault.backend.category;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
 public record Category(
-        UUID uid,
+        UUID id,
         String name,
         OffsetDateTime createdAt
 ){}
