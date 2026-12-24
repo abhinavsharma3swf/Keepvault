@@ -62,11 +62,24 @@ public class CategoryRepository {
     }
 
     public boolean delete(UUID id) {
-        return jdbcClient.sql("""
+        int affectedRows = jdbcClient.sql("""
             DELETE FROM categories
             WHERE id = :id
             """)
                 .param("id", id)
-                .update() > 0;
+                .update();
+
+        return affectedRows > 0;
+    }
+
+    public Optional<Category> findByName(String name) {
+        return jdbcClient.sql("""
+                    SELECT id, name, created_at
+                    FROM categories
+                    WHERE name = :name
+                    """)
+                .param("name", name)
+                .query(Category.class)
+                .optional();
     }
 }
