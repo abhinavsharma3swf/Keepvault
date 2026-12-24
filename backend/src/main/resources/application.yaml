@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: keepvault
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/keepvault
+    username: keepvault
+    password: keepvault_local
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8081

@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: keepvault-db
+    environment:
+      POSTGRES_DB: keepvault
+      POSTGRES_USER: keepvault
+      POSTGRES_PASSWORD: keepvault_local
+    ports:
+      - "5433:5432"
+    volumes:
+      - keepvault_data:/var/lib/postgresql/data
+
+volumes:
+  keepvault_data:
